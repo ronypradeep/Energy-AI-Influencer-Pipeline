@@ -1,0 +1,21 @@
+2026-12-16T19:03:17.218176 pipeline start
+2026-12-16T19:03:19.747481 fetched 22 energy 9
+2026-12-16T19:03:19.896863 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:19.898878 skip unverified https://www.eetimes.com/where-battery-free-edge-vision-works-and-where-the-physics-fails/ 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:19.995087 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:19.995087 skip unverified https://spectrum.ieee.org/2026-ieee-future-tech-explorers 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.102335 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.102335 skip unverified https://spectrum.ieee.org/tryengineering-at-20 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.207915 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.209147 skip unverified https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.292993 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.292993 skip unverified https://spectrum.ieee.org/human-vs-machine-rights 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.400143 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.404171 skip unverified https://spectrum.ieee.org/aurora-energy-flexible-data-center 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.504681 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.512424 skip unverified https://spectrum.ieee.org/2026-ieee-genai-for-good 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.612177 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.614185 skip unverified https://spectrum.ieee.org/robot-sounds 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.703100 factcheck fail 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.708756 skip unverified https://spectrum.ieee.org/ieee-tryengineering-nslc-partnership 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+2026-12-16T19:03:20.708756 no verified story, skip day
