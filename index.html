@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse • Energy newsroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000000;color:#f4f7f6;font:16px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:22px 4vw}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #284554;padding-bottom:20px}strong{letter-spacing:6px;color:#64f1c4;font-size:22px}small,aside{color:#a7c4cf}button,.btn{display:inline-block;background:#63edc0;color:#062132;font:600 14px system-ui;border:0;border-radius:9px;padding:12px 16px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.dark{background:#214454;color:white}.grid{display:grid;grid-template-columns:minmax(0,1fr) min(35vw,42vh);gap:5%;margin-top:28px}video{width:100%;border:1px solid #31515d;border-radius:20px;background:#102936;aspect-ratio:9/16}h1{font-size:clamp(27px,3.4vw,49px);line-height:1.09;letter-spacing:-1px;margin:15px 0}a,summary,#tag{color:#64f1c4}#tag{font-size:13px;letter-spacing:1px;font-weight:bold}section,details{background:#102936;padding:15px 20px;border-radius:14px;margin:12px 0}summary{cursor:pointer;font-weight:600}p{white-space:pre-line;max-height:210px;overflow:auto;color:#d2e3eb}input,textarea,select{width:100%;padding:11px;border-radius:7px;border:1px solid #365868;background:#081d29;color:white;margin:7px 0;font:inherit}#status{padding-left:14px;border-left:3px solid #5fe9bc;margin-top:23px}#status.busy{border-color:#ffbb61}body{overflow-wrap:anywhere}aside{font-size:14px;margin-top:15px}#count{font-weight:400;color:#abc7d1}#feeds{display:block;margin-top:5px}article{text-align:center}article a{margin-top:12px}label{font-size:14px} @media(max-width:750px){.grid{display:flex;flex-direction:column}video{max-width:320px;display:block;margin:auto}article{order:-1;margin-bottom:24px}}
+</style>
+<main><header><div><strong>PULSE</strong>　<small>ENERGY NEWSROOM</small></div><small>DAILY NEWS CHECK</small><button id="check">↻　Check latest news</button></header>
+<div id="status" role="status">Connecting to Pulse…</div><details><summary>Source checks</summary><small id="feeds"></small></details>
+<div class="grid"><div><div id="empty"><h1>Waiting for a qualifying report</h1><p>Seismic imaging, automated drilling, geothermal exploration or grid storage. Only dated reports with enough readable text can produce a video.</p></div><div id="ready" hidden>
+<div id="tag"></div><h1 id="title"></h1>
+<div class="bar"><a id="source" target="_blank" rel="noopener noreferrer">Read source ↗</a><small id="date"></small></div>
+<details open><summary>Narration script</summary><p id="script"></p></details>
+<details><summary>Instagram caption</summary><p id="caption"></p></details>
+</div><details><summary>Choose a news story　<span id="count"></span></summary>
+<select id="stories" aria-label="Eligible stories"></select>
+<button id="choose">Generate selected story</button></details>
+<aside>English draft · Synthetic voice · Review claims and rights before sharing. No automatic posting.</aside>
+</div>
+<article hidden><video controls playsinline preload="metadata" id="player"></video><a class="btn dark" id="download" download="Pulse.mp4">↓　Download Reel</a><aside>Nova　 /　 Vertical 9:16</aside></article>
+</div></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+let last='',list='',pending=false,reading=false;
+async function sync(){
+ if(reading)return;reading=true;
+ try{
+  const res=await fetch('/state');if(!res.ok)throw Error();
+  const s=await res.json(),v=s.episode;
+  put('status',s.message);
+  el('status').className=s.busy?'busy':'';
+  put('feeds',[s.checked?'Last 24 hours checked first':'Checking the last 24 hours…',s.checked,...s.feeds].filter(Boolean).join('   /   '));
+  document.querySelectorAll('button').forEach(b=>b.disabled=s.busy||pending);
+  el('choose').disabled=s.busy||pending||!s.stories.length;
+  if(list!==JSON.stringify(s.stories)){
+   list=JSON.stringify(s.stories);put('count',s.stories.length+' matches');
+   el('stories').replaceChildren(...s.stories.map((x,i)=>new Option(x,i)));
+  }
+  el('ready').hidden=!v;el('empty').hidden=!!v;document.querySelector('article').hidden=!v;
+  if(!v){if(last){el('player').pause();el('player').removeAttribute('src');el('player').load();last=''}return}
+  if(last!==v.key){
+   last=v.key;put('title',v.title);put('script',v.script);put('caption',v.caption);
+   put('tag',v.origin.toUpperCase()+' / '+v.topic+'　/　REVIEW DRAFT');
+   put('date',v.date?'Published '+v.date:v.created);
+   el('source').href=v.url;
+   el('player').src=el('download').href='/video/'+v.key;
+  }
+ }catch(e){put('status','Disconnected. Keep dashboard.py running and open the address shown in the terminal.')}
+ finally{reading=false}
+}
+async function run(mode,fields={}){
+ if(pending)return;pending=true;
+ try{const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,...fields})});if(!r.ok)throw Error()}
+ catch(e){put('status','Unable to start. Check your terminal.')}
+ finally{pending=false;await sync()}
+}
+el('check').onclick=()=>run('refresh');
+el('choose').onclick=()=>run('story',{index:el('stories').selectedIndex});
+sync().then(()=>{if(performance.getEntriesByType('navigation')[0]?.type==='reload')run('refresh')});setInterval(sync,1500);
+</script></html>
